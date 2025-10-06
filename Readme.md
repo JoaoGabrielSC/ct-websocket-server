@@ -2,6 +2,57 @@
 
 A WebSocket-based server for managing DICOM medical imaging data with real-time communication capabilities.
 
+## Server Installation and Deployment
+
+### Using Makefile (Recommended)
+
+The project includes a Makefile for simplified development workflow:
+
+```bash
+# Check Python version and environment
+make check
+
+# Install dependencies
+make install
+
+# Run the development server
+make run
+
+# Install a new package and add to requirements.txt
+make install-package package=package_name
+```
+
+### Manual Installation
+
+#### Local Development
+
+```bash
+pip install -r requirements.txt
+uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+#### Production Deployment
+
+```bash
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1
+```
+
+### Requirements
+
+- Python 3.11 or higher
+- Dependencies listed in requirements.txt
+
+Note: Use single worker due to in-memory room management.
+
+## Database Schema
+
+The server uses SQLite with the following tables:
+
+- **ctscan:** Stores DICOM files with patient_id and binary data
+- **rooms:** Stores room information
+- **object_variables:** Stores 3D object positioning data
+
 ## Server Endpoints
 
 ### HTTP Endpoints
@@ -187,7 +238,7 @@ The server sends raw DICOM binary data via WebSocket binary frames.
 
 ## Implementation Examples
 
-### JavaScript WebSocket Client
+### C# WebSocket Client
 
 ```csharp
 using System;
@@ -339,54 +390,3 @@ The server provides comprehensive error handling:
 - **DICOM data upload:** Base64 encoded in JSON
 - **DICOM data download:** Raw binary data via WebSocket binary frames
 - **Patient ID:** String extracted from DICOM metadata (PatientID field)
-
-## Server Installation and Deployment
-
-### Using Makefile (Recommended)
-
-The project includes a Makefile for simplified development workflow:
-
-```bash
-# Check Python version and environment
-make check
-
-# Install dependencies
-make install
-
-# Run the development server
-make run
-
-# Install a new package and add to requirements.txt
-make install-package package=package_name
-```
-
-### Manual Installation
-
-#### Local Development
-
-```bash
-pip install -r requirements.txt
-uvicorn main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-#### Production Deployment
-
-```bash
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1
-```
-
-### Requirements
-
-- Python 3.11 or higher
-- Dependencies listed in requirements.txt
-
-Note: Use single worker due to in-memory room management.
-
-## Database Schema
-
-The server uses SQLite with the following tables:
-
-- **ctscan:** Stores DICOM files with patient_id and binary data
-- **rooms:** Stores room information
-- **object_variables:** Stores 3D object positioning data
